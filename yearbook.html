@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yearbook Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  background:radial-gradient(circle at top,#fdeff4,#eaf4ff 60%,#f7faff);
+  font-family:'Quicksand',sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#445;
+  overflow:hidden;
+}
+
+/* floating music notes */
+.bg span{
+  position:absolute;
+  color:#9b8cff;
+  font-size:28px;
+  animation:float 20s linear infinite;
+  opacity:.85;
+  filter:drop-shadow(0 0 6px #cfc6ff);
+}
+@keyframes float{
+  from{transform:translateY(110vh) translateX(0) rotate(0deg);opacity:0}
+  15%{opacity:.6}
+  to{transform:translateY(-120vh) translateX(40px) rotate(360deg);opacity:0}
+}
+
+.card{
+  width:380px;
+  background:linear-gradient(180deg,#ffffffcc,#ffffff);
+  border-radius:30px;
+  padding:38px 30px 36px;
+  box-shadow:0 30px 70px rgba(180,190,220,.6);
+  text-align:center;
+  position:relative;
+  animation:pop 1.2s ease forwards;
+}
+@keyframes pop{
+  from{opacity:0;transform:scale(.95) translateY(30px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+
+.mode{
+  font-family:'Playfair Display',serif;
+  font-size:14px;
+  letter-spacing:2px;
+  color:#b39ddb;
+  margin-bottom:10px;
+}
+
+h1{
+  font-size:26px;
+  margin:6px 0 12px;
+  font-weight:600;
+  color:#5a5fa8;
+}
+
+.fromto{
+  font-size:14px;
+  opacity:.9;
+  margin-bottom:20px;
+}
+
+.avatar{
+  width:120px;
+  height:120px;
+  border-radius:24px;
+  object-fit:cover;
+  border:3px solid #e6dfff;
+  box-shadow:0 0 30px #e6dfff;
+  margin:0 auto 18px;
+}
+
+.date{
+  margin-top:6px;
+  font-weight:500;
+  color:#7a7fcf;
+}
+
+.countdown{
+  font-size:14px;
+  margin:12px 0 20px;
+  color:#889;
+}
+
+.msg{
+  font-size:14px;
+  line-height:1.7;
+  color:#555;
+  margin-bottom:24px;
+}
+
+.icons{
+  font-size:20px;
+  letter-spacing:12px;
+  color:#c1b8ff;
+  margin-bottom:26px;
+}
+
+.btn{
+  display:inline-block;
+  padding:14px 46px;
+  border-radius:30px;
+  background:linear-gradient(135deg,#f7c6e6,#c6d8ff);
+  color:#5a5fa8;
+  letter-spacing:1.5px;
+  font-size:14px;
+  text-decoration:none;
+  box-shadow:0 10px 25px rgba(180,150,220,.6);
+}
+@keyframes sway{
+  0%{transform:rotate(-6deg) scale(1)}
+  50%{transform:rotate(6deg) scale(1.05)}
+  100%{transform:rotate(-6deg) scale(1)}
+}
+.icons span{
+  display:inline-block;
+  animation:sway 2.8s ease-in-out infinite;
+}
+</style>
+</head>
+<body>
+
+<div class="bg">
+  <span style="left:5%;animation-delay:0s">♪</span>
+  <span style="left:12%;animation-delay:4s">♬</span>
+  <span style="left:20%;animation-delay:8s">♩</span>
+  <span style="left:28%;animation-delay:2s">♪</span>
+  <span style="left:36%;animation-delay:6s">♬</span>
+  <span style="left:44%;animation-delay:10s">♩</span>
+  <span style="left:52%;animation-delay:1s">♪</span>
+  <span style="left:60%;animation-delay:5s">♬</span>
+  <span style="left:68%;animation-delay:9s">♩</span>
+  <span style="left:76%;animation-delay:3s">♪</span>
+  <span style="left:84%;animation-delay:7s">♬</span>
+  <span style="left:92%;animation-delay:11s">♩</span>
+</div>
+
+<div class="card">
+  <div class="mode">YEARBOOK INVITATION</div>
+  <h1>Save our memories</h1>
+  <div class="fromto">From <b>Thảo Hoa</b> to <b id="to">bạn</b></div>
+
+  <img src="C:\Users\Admin\Downloads\5ae19a9d-e0eb-4d0d-8b68-a9c836271c86.jpg" class="avatar" alt="avatar">
+
+  <div class="date">11 / 01 / 2026 • 10:00 AM</div>
+  <div class="countdown" id="cd"></div>
+
+  <div class="msg">
+    Mong được cùng bạn lưu lại những khoảnh khắc dịu dàng và đẹp nhất của thanh xuân tại <b>THPT Lê Hồng Phong</b>.
+  </div>
+
+  <div class="icons">
+  <span>♪</span>
+  <span>♬</span>
+  <span>♩</span>
+  <span>✧</span>
+  <span>☁</span>
+</div>
+
+  <a class="btn" href="#" onclick="toggleMusic()">THIS SONG IS FOR YOU</a>
+</div>
+
+<audio id="bgm" loop>
+  <source src="‪C:\Users\Admin\Downloads\goodbye.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const params=new URLSearchParams(location.search);
+const name=params.get('to');
+if(name) document.getElementById('to').textContent=name;
+
+const target=new Date('2026-01-11T10:00:00');
+setInterval(()=>{
+  const now=new Date();
+  const d=target-now;
+  if(d<=0) return;
+  const days=Math.floor(d/86400000);
+  const hours=Math.floor(d%86400000/3600000);
+  const mins=Math.floor(d%3600000/60000);
+  document.getElementById('cd').textContent=
+    `${days} ngày • ${hours} giờ • ${mins} phút`;
+},1000);
+const audio=document.getElementById('bgm');
+let playing=false;
+function toggleMusic(){
+  if(!playing){audio.play();playing=true}
+  else{audio.pause();playing=false}
+}
+
+</script>
+
+</body>
+</html>
